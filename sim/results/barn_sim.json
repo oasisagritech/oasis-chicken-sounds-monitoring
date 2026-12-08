@@ -1,0 +1,83 @@
+{
+  "note": "Synthetic barn sounds; not recordings.",
+  "settings": {
+    "same fan speed every day, fixed gain": {
+      "monitor_features": {
+        "recall": {
+          "background": 0.8958333333333334,
+          "feeder_running": 1.0,
+          "pecking_observed": 0.8333333333333334
+        },
+        "false_alerts_per_hour": {
+          "background": 17.5,
+          "feeder_running": 2.5,
+          "pecking_observed": 12.5
+        }
+      },
+      "relative_to_daily_reference": {
+        "recall": {
+          "background": 0.9375,
+          "feeder_running": 0.9375,
+          "pecking_observed": 0.8541666666666666
+        },
+        "false_alerts_per_hour": {
+          "background": 15.0,
+          "feeder_running": 2.5,
+          "pecking_observed": 15.0
+        }
+      }
+    },
+    "fan speed changes between days (low/medium/high)": {
+      "monitor_features": {
+        "recall": {
+          "background": 0.5208333333333334,
+          "feeder_running": 0.8125,
+          "pecking_observed": 0.0
+        },
+        "false_alerts_per_hour": {
+          "background": 47.5,
+          "feeder_running": 127.5,
+          "pecking_observed": 25.0
+        }
+      },
+      "relative_to_daily_reference": {
+        "recall": {
+          "background": 0.6875,
+          "feeder_running": 0.8125,
+          "pecking_observed": 0.4375
+        },
+        "false_alerts_per_hour": {
+          "background": 52.5,
+          "feeder_running": 22.5,
+          "pecking_observed": 52.5
+        }
+      }
+    },
+    "fan speed changes and mic gain drifts +-6 dB": {
+      "monitor_features": {
+        "recall": {
+          "background": 0.3958333333333333,
+          "feeder_running": 0.625,
+          "pecking_observed": 0.1875
+        },
+        "false_alerts_per_hour": {
+          "background": 37.5,
+          "feeder_running": 97.5,
+          "pecking_observed": 80.0
+        }
+      },
+      "relative_to_daily_reference": {
+        "recall": {
+          "background": 0.7708333333333334,
+          "feeder_running": 0.7291666666666666,
+          "pecking_observed": 0.4791666666666667
+        },
+        "false_alerts_per_hour": {
+          "background": 45.0,
+          "feeder_running": 22.5,
+          "pecking_observed": 55.0
+        }
+      }
+    }
+  }
+}
