@@ -26,3 +26,7 @@ Run `pip install -r requirements.txt pytest` and then `python -m pytest`. GitHub
 
 - Software: MIT, see [LICENSE](LICENSE).
 - Documentation (this README and the other written guides, protocols and data sheets): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
+
+## 3D-printable parts
+
+OpenSCAD source and STL files are in [`hardware/openscad/`](hardware/openscad/). [Turn them in 3D](https://oasisagritech.org/designs/chicken/). CAD only: not yet sliced, printed or fit-checked.
