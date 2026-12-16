@@ -1,7 +1,7 @@
 """Record a fixed-length clip on a schedule and append its features to a CSV.
 
-Works the same on a Raspberry Pi and an NVIDIA Jetson, because both record
-from a USB microphone through ALSA's `arecord`. Fill in the `label` column
+Records from a USB microphone through ALSA's `arecord`, so it runs on a
+Raspberry Pi or a Linux PC. Fill in the `label` column
 later for clips you actually observed; unlabeled rows are ignored by
 evaluate.py.
 """
