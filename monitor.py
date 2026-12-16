@@ -57,7 +57,7 @@ def measure(path):
 
 
 def sha256_of(path):
-    """SHA-256 of a file, read in chunks (works on Python 3.10, e.g. Jetson JetPack 6)."""
+    """SHA-256 of a file, read in chunks (works on Python 3.10, e.g. Ubuntu 22.04)."""
     digest = hashlib.sha256()
     with open(path, "rb") as stream:
         for block in iter(lambda: stream.read(1 << 20), b""):

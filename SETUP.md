@@ -4,19 +4,9 @@ This guide takes you from a new device to automatic recording in a barn. You do 
 
 What you get at the end: the device records a 30-second sound clip every 5 minutes, saves it, and adds one line of measurements per clip to `recordings/<site>/features.csv`. It starts by itself whenever the device is switched on. It does **not** yet recognise pecking or send alerts. That comes after you label clips and run the evaluation (step 7).
 
-## 1. Choose a device
+## 1. The device
 
-The same code runs on both devices and writes the same CSV, so you can compare them directly.
-
-| | Raspberry Pi 5 | NVIDIA Jetson Orin Nano Super |
-| --- | --- | --- |
-| Best for | Recording and today's sound measurements | Later: running a trained AI model on sound live, or many microphones |
-| Approximate price (board only) | about $60–80 (4 GB) | about $250 (developer kit) |
-| Power use | about 5–12 W | about 7–25 W |
-| Ease of setup | Easier, very large community | Harder, needs a DisplayPort screen for first setup |
-| Operating system | Raspberry Pi OS | NVIDIA JetPack 6 (Ubuntu) |
-
-**Recommendation:** start with a Raspberry Pi 5. The current measurements are light work, and the Pi is cheaper, uses less power and is easier for other researchers and farms to copy. Add a Jetson when you train a neural network and want to run it on the device.
+Use a Raspberry Pi 5 (4 GB or 8 GB) with Raspberry Pi OS. It is enough for today's sound measurements.
 
 ## 2. Shopping list
 
@@ -29,19 +19,11 @@ The same code runs on both devices and writes the same CSV, so you can compare t
 - USB extension cable, 1–3 m, so the microphone can sit away from the device
 - Sealed plastic box for the device; barn dust and ammonia damage electronics
 
-**Jetson Orin Nano Super kit**
-- NVIDIA Jetson Orin Nano Super Developer Kit (includes power supply)
-- microSD card, 64 GB or larger, or an NVMe SSD (faster, more reliable)
-- DisplayPort monitor or a DisplayPort-to-HDMI adapter, keyboard and mouse for first setup
-- The same USB microphone, extension cable and sealed box as above
-
-For first setup on either device you also need a computer to write the SD card, and a keyboard, mouse and screen. The Pi 5 uses a **micro-HDMI** cable.
+For first setup you also need a computer to write the SD card, and a keyboard, mouse and screen. The Pi 5 uses a **micro-HDMI** cable.
 
 ## 3. Install the operating system
 
 **Raspberry Pi 5:** on your computer, install [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Choose *Raspberry Pi 5*, *Raspberry Pi OS (64-bit)* and your SD card. In the settings, set a username, password and Wi-Fi. Write the card, put it in the Pi and switch on.
-
-**Jetson:** follow NVIDIA's [Jetson Orin Nano Developer Kit getting started guide](https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit) to write the JetPack 6 SD card image. Kits from older stock may first need the firmware update described in that guide. Complete the Ubuntu setup screens on first boot.
 
 ## 4. Install this project
 
