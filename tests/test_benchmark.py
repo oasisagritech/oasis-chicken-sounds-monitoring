@@ -147,3 +147,19 @@ def test_alert_runs_merge_and_count_false_alerts():
                  "window_truth": np.array([1, 1, 0, 0, 0], bool)}
     flagged, false_alerts, touched, _, hits = score_recordings.outcome(recording, np.array([1, 0, 0, 1, 1], bool), 0.1)
     assert (flagged, false_alerts, touched, hits) == (3, 1, 1, 1)
+
+
+def test_alert_runs_split_on_a_gap_regardless_of_rounding():
+    # [flag, gap, flag]: the windows only touch end-to-start, so they are two alerts
+    for base in (0.0, 0.2, 0.7, 12.3):
+        starts = [base, base + 0.05, base + 0.1]
+        runs = score_recordings.alerts(np.array([1, 0, 1], bool), starts, 0.1)
+        assert len(runs) == 2, base
+
+
+def test_strict_cap_can_flag_nothing():
+    rec = {"starts": [0.0, 0.05, 0.1, 0.15], "pecks": [(0.0, 0.05)], "seconds": 30.0,
+           "window_truth": np.array([1, 0, 0, 0], bool)}
+    scores = np.array([0.2, 0.9, 0.95, 0.99])
+    t = score_recordings.choose_threshold([(rec, scores)], 0.1, max_false_per_hour=1.0)
+    assert t > scores.max()

@@ -1,6 +1,6 @@
 # ChickenSense baseline
 
-First run of this repository's pipeline on real labeled audio. First written 2026-12-01; re-run on 2026-12-17 after the benchmark code was moved onto the current `monitor.py` (which removes the DC offset before measuring) and `evaluate.py` (stricter input checks). All numbers below come from that re-run. The three-feature results are identical to the first run; the others moved by at most a few clips.
+First run of this repository's pipeline on real labeled audio. First written 2026-12-01; re-run on 2026-12-17 after the benchmark code was moved onto the current `monitor.py` (which removes the DC offset before measuring) and `evaluate.py` (stricter input checks). All numbers below come from that re-run. The three-feature results are identical to the first run; the others moved by at most a few clips. The whole-recording table was re-run again the same day after a fix to how flagged windows merge into alerts (see that section).
 
 ## Data
 
@@ -20,7 +20,7 @@ First run of this repository's pipeline on real labeled audio. First written 202
 - Pecking recall 0.737 (95% group-bootstrap interval 0.61-0.84); background recall 0.528; balanced recall 0.633 (0.5 is chance).
 - Precision of a pecking alert: 1,437 / 2,068 = 0.69, against 0.59 for always answering "pecking".
 - False alerts: 631 in 5.5 min of clips, about 6,900 per monitored hour (interval 4,200-9,800). This rate is per hour of short, event-dense clips, every one a labeled event; it is not what a continuous monitor would see. The whole-recording scoring below measures that.
-- Holding out a whole day instead gives almost the same numbers (pecking recall 0.740, 631 false alerts), so the grouping choice is not what limits the result.
+- Holding out a whole day instead gives almost the same numbers (pecking recall 0.740, 631 false alerts), so the grouping choice is not what limits the result. The same holds for the learned 15-feature model below, which could in principle exploit same-day acoustics more: balanced recall 0.857 holding out days against 0.859 holding out recordings, and 907 false alerts per hour either way at the 1,000 cap (pecks caught 75% against 74%).
 
 ## Four classes kept separate
 
@@ -60,19 +60,21 @@ The learned model only pays off with the richer features: it finds which bands a
 
 ## Whole recordings: a real false-alert rate
 
-`score_recordings.py` slides a 0.1 s window every 0.05 s across all 36 files (18 minutes of audio), each time using a model trained only on clips from the other source recordings. A flagged window that touches a labeled peck is a hit. Flagged windows that touch no peck merge into runs, and each run is one false alert. This assumes the annotators marked every peck in those files. Labeled pecks cover about 16% of the audio.
+`score_recordings.py` slides a 0.1 s window every 0.05 s across all 36 files (18 minutes of audio), each time using a model trained only on clips from the other source recordings. A flagged window that touches a labeled peck is a hit. Flagged windows that touch no peck merge into runs while they overlap in time, and each run is one false alert; two flagged windows separated by an unflagged one (or by a peck) are two alerts. This assumes the annotators marked every peck in those files. Labeled pecks cover about 16% of the audio, but because a 0.1 s window counts as a peck window if it overlaps a peck by any amount, 33% of windows are peck windows.
 
-| | false alerts per hour | pecks caught | flagged windows that touch a peck | audio flagged |
-|---|---:|---:|---:|---:|
-| centroid, 3 features | 3,840 | 82% | 48% | 47% |
-| centroid, 15 features | 2,833 | 83% | 58% | 38% |
-| logistic, 15 features, threshold for best balanced recall | 5,043 | 99.7% | 53% | 59% |
-| logistic, 15 features, tuned for at most 2,800 false alerts/h | 2,730 | 95% | 68% | 35% |
-| logistic, 15 features, tuned for at most 1,000/h | 933 | 76% | 84% | 20% |
-| logistic, 15 features, tuned for at most 300/h | 247 | 45% | 92% | 10% |
-| logistic, 15 features, tuned for at most 100/h | 67 | 22% | 96% | 4% |
+| | false alerts per hour | per-recording median (range) | pecks caught | flagged windows that touch a peck | audio flagged |
+|---|---:|---:|---:|---:|---:|
+| centroid, 3 features | 4,280 | 4,680 (0-9,120) | 82% | 48% | 47% |
+| centroid, 15 features | 3,277 | 2,520 (0-8,400) | 83% | 58% | 38% |
+| logistic, 15 features, threshold for best balanced recall | 6,343 | 6,600 (0-11,520) | 99.7% | 53% | 59% |
+| logistic, 15 features, tuned for at most 2,800 false alerts/h | 2,730 | 1,680 (0-7,800) | 94% | 70% | 33% |
+| logistic, 15 features, tuned for at most 1,000/h | 907 | 600 (0-3,720) | 74% | 85% | 19% |
+| logistic, 15 features, tuned for at most 300/h | 243 | 120 (0-1,200) | 45% | 92% | 10% |
+| logistic, 15 features, tuned for at most 100/h | 77 | 0 (0-540) | 23% | 96% | 5% |
 
-Thresholds for the capped rows are chosen on the other recordings' false-alert rate, then applied to the held-out one, so the achieved rates are honest out-of-sample numbers. At about the same false-alert rate as the best centroid version, the learned model catches 95% of pecks instead of 83%. It can also be tuned quieter: at about 930 false alerts per hour (one every 4 seconds) it still catches three quarters of pecks. False alerts vary a lot between recordings (per-recording range 0 to 3,540 per hour at the 1,000 cap), so a deployment needs its own calibration recordings.
+Thresholds for the capped rows are chosen on the other recordings' false-alert rate, then applied to the held-out one, so the achieved rates are honest out-of-sample numbers. The threshold search includes one value above every score, so any cap can be met. At a lower false-alert rate than the best centroid version (2,730 against 3,277 per hour), the learned model catches 94% of pecks instead of 83%. It can also be tuned quieter: at about 900 false alerts per hour (one every 4 seconds) it still catches three quarters of pecks. False alerts vary a lot between recordings, as the median and range column shows, and all 18 minutes come from one feeder, so a deployment needs its own calibration recordings.
+
+Before the merge fix (first 2026-12-17 run), flagged stretches on both sides of a peck, or windows that only touched end to start, could merge into one alert depending on floating-point rounding; that undercounted false alerts by 10-26%.
 
 ## Reproduce
 
@@ -84,4 +86,6 @@ python evaluate.py chickensense.csv --alert pecking --features all
 python evaluate.py chickensense.csv --alert pecking --features all --model logistic
 python score_recordings.py chickensense chickensense.csv --features basic
 python score_recordings.py chickensense chickensense.csv --model logistic --max-false-per-hour 1000
+python cut_chickensense.py chickensense clips_day --group-by day > chickensense_day.csv
+python score_recordings.py chickensense chickensense_day.csv --group-by day --model logistic --max-false-per-hour 1000
 ```
