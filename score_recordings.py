@@ -18,17 +18,22 @@ from pathlib import Path
 
 import numpy as np
 
-from cut_chickensense import events, source_name
+from cut_chickensense import events, group_of, source_name
 from evaluate import (feature_names, fit_centroid as fit, fit_logistic, load_rows as load,
                       predict_centroid as predict, probability)
 from monitor import features, read
 
 
 def alerts(positive, starts, window):
-    """Merge runs of positive windows into (start, end) alerts."""
+    """Merge runs of positive windows into (start, end) alerts.
+
+    Positive windows merge only when they overlap in time. Two windows that merely touch
+    end-to-start had an unflagged window between them, so they are separate alerts (the
+    small tolerance keeps that decision independent of floating-point rounding).
+    """
     runs, current = [], None
     for flag, start in zip(positive, starts):
-        if flag and current and start <= current[1]:
+        if flag and current and start < current[1] - 1e-9:
             current[1] = start + window
         elif flag:
             current = [start, start + window]
@@ -60,14 +65,14 @@ def choose_threshold(scored, window, max_false_per_hour):
     scores = np.concatenate([s for _, s in scored])
     truth = np.concatenate([r["window_truth"] for r, _ in scored])
     hours = sum(r["seconds"] for r, _ in scored) / 3600
-    candidates = np.unique(np.quantile(scores, np.linspace(0.01, 0.995, 120)))
+    # quantiles of the scores, plus one threshold above every score (flags nothing), so any
+    # false-alert cap can be met, however strict
+    candidates = np.unique(np.append(np.quantile(scores, np.linspace(0.01, 1.0, 120)),
+                                     np.nextafter(scores.max(), np.inf)))
     balanced = np.array([(np.mean(scores[truth] >= t) + np.mean(scores[~truth] < t)) / 2 for t in candidates])
     if max_false_per_hour is not None:  # only thresholds that keep false alerts under the cap
         false = np.array([sum(outcome(r, s >= t, window)[1] for r, s in scored) for t in candidates])
-        if (false / hours <= max_false_per_hour).any():
-            balanced[false / hours > max_false_per_hour] = -1
-        else:
-            return float(candidates[-1])
+        balanced[false / hours > max_false_per_hour] = -1
     return float(candidates[int(np.argmax(balanced))])  # best balanced recall of windows
 
 
@@ -82,6 +87,8 @@ def main():
                         help="Logistic only: tune the threshold to stay under this many false alerts per hour "
                              "(default: best balanced recall of windows)")
     parser.add_argument("--alert", default="pecking")
+    parser.add_argument("--group-by", choices=("recording", "day"), default="recording",
+                        help="Must match the --group-by used for clips_csv")
     parser.add_argument("--hop", type=float, default=0.05, help="Window step in seconds")
     args = parser.parse_args()
 
@@ -92,7 +99,7 @@ def main():
     groups = np.array([r["group"] for r in rows])
     classes = np.unique(y)
     window = float(rows[0]["duration_s"])
-    group_of_source = {r["source"]: r["group"] for r in rows}
+    known = set(groups)
     tasks = {source_name(t): t for t in json.loads((args.labeled / "labels.json").read_text(encoding="utf-8"))}
 
     # Window features for every file, computed once.
@@ -103,7 +110,11 @@ def main():
         firsts = range(0, len(samples) - length + 1, hop)
         starts = [f / rate for f in firsts]
         pecks = [(s, e) for s, e, label in events(tasks[name]) if label == "Pecking"]
-        recordings[group_of_source[name]].append(dict(
+        group = group_of(name, args.group_by)
+        if group not in known:
+            parser.error(f"{name}: group {group} is not in {args.clips_csv} "
+                         "(was it cut with a different --group-by, or did it yield no clips?)")
+        recordings[group].append(dict(
             starts=starts, pecks=pecks, seconds=len(samples) / rate,
             windows=np.array([[features(samples[f:f + length], rate)[k] for k in names] for f in firsts]),
             window_truth=np.array([any(overlaps((s, s + window), p) for p in pecks) for s in starts])))
