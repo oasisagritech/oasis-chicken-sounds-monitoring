@@ -14,6 +14,7 @@ import sys
 import time
 from pathlib import Path
 
+import clockcheck
 from monitor import measure, sha256_of
 
 FIELDS = ["sha256", "group", "label", "utc_start", "file", "rms", "crossings_per_second", "clipped_fraction",
@@ -61,13 +62,14 @@ def take_one(args, recorder=record_clip, now=None):
     return row
 
 
-def main(argv=None, recorder=record_clip, sleep=time.sleep):
+def main(argv=None, recorder=record_clip, sleep=time.sleep, clock=clockcheck.problem):
     parser = argparse.ArgumentParser(description="Record clips on a schedule and log their features")
     parser.add_argument("--site", required=True, help="Farm and enclosure ID, e.g. farm1-barn2")
     parser.add_argument("--device", default="plughw:1,0", help="ALSA device; list them with `arecord -l`")
     parser.add_argument("--seconds", type=int, default=30, help="Clip length (keep it fixed)")
     parser.add_argument("--every", type=int, default=300, help="Seconds between clip starts")
-    parser.add_argument("--rate", type=int, default=44100, help="Sample rate in Hz (keep it fixed)")
+    parser.add_argument("--rate", type=int, default=48000,
+                        help="Sample rate in Hz: 48000, the UMIK-1's native rate (keep it fixed)")
     parser.add_argument("--count", type=int, default=0, help="Stop after this many clips (0 = run forever)")
     parser.add_argument("--out", type=Path, default=Path("recordings"), help="Folder for clips and features.csv")
     parser.add_argument("--min-free-gb", type=float, default=2.0, help="Stop when free disk space drops below this")
@@ -76,11 +78,18 @@ def main(argv=None, recorder=record_clip, sleep=time.sleep):
         parser.error("--every must be at least --seconds, and --seconds must be positive")
     args.out.mkdir(parents=True, exist_ok=True)
     taken = 0
+    for warning in clockcheck.warnings():
+        print(f"Clock warning: {warning}", file=sys.stderr, flush=True)
     while args.count == 0 or taken < args.count:
         started = time.monotonic()
         if shutil.disk_usage(args.out).free < args.min_free_gb * 1e9:
             print("Disk almost full; stopping. Copy recordings off the device to continue.", file=sys.stderr)
             return 1
+        reason = clock()
+        if reason:
+            print(reason, file=sys.stderr, flush=True)
+            sleep(args.every)
+            continue
         try:
             row = take_one(args, recorder)
             print(f"{row['utc_start']} {row['file']} rms={row['rms']:.4f}", flush=True)
