@@ -6,7 +6,20 @@
 
 To measure a single clip by hand on a Pi with a USB microphone and ALSA, run `arecord -D plughw:1,0 -f S16_LE -c 1 -r 44100 -d 30 session.wav` (adjust the device ID), then `python monitor.py session.wav --group barn1-day1 --label pecking_observed > clip1.csv`. The extractor measures signal energy, zero crossings per second and clipping. It removes the recording's mean (microphone DC offset) before energy and zero crossings, and records `dc_offset`, `sample_rate` and `duration_s`. The evaluator does not use these three as features and refuses to compare clips recorded at different sample rates. Keep mic placement and gain fixed. These features include machinery and bird sounds alike.
 
-[ChickenSense](https://zenodo.org/records/8212853) includes 3,319 annotated events from 36 selected recordings, suitable for benchmarking peck detection. Its event labels require cutting and grouping clips by original recording before using this clip-level baseline. The [Chick Call Dataset](https://zenodo.org/records/6655837) is a second acoustic resource. Check age and recording conditions before transferring results to adult birds.
+Add `--extended` to also write the share of power in eight frequency bands, the spectral centroid and three onset measures (how sharply short-frame energy rises). `evaluate.py` uses the original three features unless you pass `--features all`.
+
+## ChickenSense benchmark
+
+[ChickenSense](https://zenodo.org/records/8212853) (CC BY 4.0) includes 3,319 annotated events from 36 selected recordings, suitable for benchmarking peck detection. Its audio comes from a piezo vibration sensor on a bucket feeder, not an air microphone, so it tests the pipeline, not a barn microphone. The [Chick Call Dataset](https://zenodo.org/records/6655837) is a second acoustic resource. Check age and recording conditions before transferring results to adult birds.
+
+```
+python fetch_chickensense.py chickensense            # ~48 MB byte range of the 69 GB zip
+python cut_chickensense.py chickensense clips > chickensense.csv
+python evaluate.py chickensense.csv --alert pecking --features all --model logistic
+python score_recordings.py chickensense chickensense.csv --model logistic --max-false-per-hour 1000
+```
+
+`cut_chickensense.py` cuts a 0.1 s clip around every labeled event, calls pecking events `pecking` and silence, singing and anomaly events `background`, and gives each clip its 15-minute source recording as its group (`--group-by day` is stricter). `evaluate.py --model logistic --alert pecking` swaps the class averages for logistic regression with an alert threshold tuned only on other recordings, and `--alert` adds group-bootstrap intervals. `score_recordings.py` slides the model across the full recordings to count false alerts per hour of continuous audio. Current numbers: [docs/chickensense-baseline.md](docs/chickensense-baseline.md).
 
 ## Field dataset and first study
 
