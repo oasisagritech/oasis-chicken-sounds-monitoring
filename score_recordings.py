@@ -19,7 +19,8 @@ from pathlib import Path
 import numpy as np
 
 from cut_chickensense import events, source_name
-from evaluate import fit, fit_logistic, load, predict, probability, select_features
+from evaluate import (feature_names, fit_centroid as fit, fit_logistic, load_rows as load,
+                      predict_centroid as predict, probability)
 from monitor import features, read
 
 
@@ -74,7 +75,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("labeled", type=Path, help="Folder with audio/ and labels.json")
     parser.add_argument("clips_csv", help="Training clip features from cut_chickensense.py")
-    parser.add_argument("--features", help="Comma-separated feature columns, or 'basic'")
+    parser.add_argument("--features", default="all",
+                        help="'all' (default), 'basic' (the original three) or a comma-separated list")
     parser.add_argument("--model", choices=("centroid", "logistic"), default="centroid")
     parser.add_argument("--max-false-per-hour", type=float,
                         help="Logistic only: tune the threshold to stay under this many false alerts per hour "
@@ -84,12 +86,12 @@ def main():
     args = parser.parse_args()
 
     rows = load([args.clips_csv])
-    names = select_features(rows, args.features)
+    names = feature_names(rows, args.features)
     x = np.array([[float(r[k]) for k in names] for r in rows])
     y = np.array([r["label"] for r in rows])
     groups = np.array([r["group"] for r in rows])
     classes = np.unique(y)
-    window = float(rows[0]["duration_seconds"])
+    window = float(rows[0]["duration_s"])
     group_of_source = {r["source"]: r["group"] for r in rows}
     tasks = {source_name(t): t for t in json.loads((args.labeled / "labels.json").read_text(encoding="utf-8"))}
 
