@@ -7,7 +7,8 @@ that overlap a pecking event are dropped. Every clip gets the group of the
 15-minute source recording it was cut from (or its day with --group-by day), so
 evaluate.py never trains and tests on the same recording.
 
-Writes the clips as mono 16-bit WAV files and one feature CSV from monitor.py.
+Writes the clips as mono 16-bit WAV files and one feature CSV with monitor.py's
+extended features (the same columns as `monitor.py --extended`).
 """
 import argparse
 import csv
@@ -91,8 +92,7 @@ def main():
             seen.add(digest)
             row = dict(sha256=digest,
                        group=group_of(name, args.group_by), label=label, source=name,
-                       start_seconds=f"{clip_start:.4f}", duration_seconds=f"{length / rate:.4f}",
-                       **measure(path))
+                       start_seconds=f"{clip_start:.4f}", **measure(path, extended=True))
             if writer is None:
                 writer = csv.DictWriter(sys.stdout, fieldnames=list(row), lineterminator="\n")
                 writer.writeheader()
