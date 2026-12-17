@@ -70,6 +70,18 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse((self.out / "b" / "features.csv").exists())
 
+    def test_waits_while_clock_is_wrong(self):
+        answers = iter(["clock before 2026", None])
+        waits = []
+        with mock.patch("sys.stderr"):
+            code = record.main(["--site", "b", "--rate", "8000", "--count", "1", "--out", str(self.out)],
+                               recorder=lambda p, *r: write_tone(p, 0.5, 440), sleep=waits.append,
+                               clock=lambda: next(answers))
+        self.assertEqual(code, 0)
+        self.assertEqual(waits, [300])
+        with open(self.out / "b" / "features.csv", newline="") as stream:
+            self.assertEqual(len(list(csv.DictReader(stream))), 1)
+
     def test_stops_on_log_with_older_columns(self):
         old = "sha256,group,label,rms\n"
         (self.out / "b").mkdir()
