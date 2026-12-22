@@ -8,7 +8,8 @@ board = "pi4";             // "pi4" or "zero"
 pcb = board == "zero" ? [65, 30] : [85, 56];
 holes = board == "zero" ? [58, 23] : [58, 49];
 wall = 2.5;
-inner = [pcb[0] + 30, pcb[1] + 14, 34];
+inner = [pcb[0] + 40, pcb[1] + 14, 34];
+mic_x = pcb[0] + 18.5;        // microphone tube centre, clear of the board end
 mic_d = 24;                // mic body diameter: UMIK-1 is ~21 mm; measure other mics
 mic_len = 100;             // length of mic inside the grille
 $fn = 48;
@@ -47,7 +48,9 @@ module box() {
         translate([wall + 12 + dx, wall + (inner[1] - holes[1]) / 2 + dy, wall]) { cylinder(d = 6, h = 5); cylinder(d1 = 9, d2 = 6, h = 1.5); }
     }
     // USB pass-through to the mic chamber in the floor
-    translate([inner[0] - 14 + wall, inner[1] / 2 + wall, -1]) cylinder(d = 12, h = wall + 2);
+    translate([mic_x, inner[1] / 2 + wall, -1]) cylinder(d = 12, h = wall + 2);
+    // pilot holes for the four M3 screws of the microphone tube collar
+    for (a = [45:90:315]) translate([mic_x, inner[1] / 2 + wall, -1]) rotate(a) translate([(mic_d + 16) / 2 + 2, 0, 0]) cylinder(d = 2.5, h = wall + 2);
     // power cable notch with strain relief
     translate([-1, inner[1] / 2 + wall - 3.5, wall + 4]) cube([wall + 2, 7, 5]);
     // SHT45 pocket opening (sensor must see barn air, not box air)
@@ -96,7 +99,7 @@ module grille() {
   // collar that screws to the box floor
   translate([0, 0, mic_len + 10]) difference() {
     cylinder(d = od + 12, h = 3);
-    cylinder(d = 12, h = 4);
+    translate([0, 0, -1]) cylinder(d = mic_d + 2, h = 5);   // open, so the microphone goes in from the top
     for (a = [45:90:315]) rotate(a) translate([od / 2 + 2, 0, -1]) cylinder(d = 3.4, h = 5);
   }
 }
@@ -138,6 +141,6 @@ else if (part == "bracket") bracket();
 else {
   color("#d9d2c3") box();
   color("#24203d") translate([0, 0, inner[2] + wall + 2.5]) mirror([0, 0, 1]) lid();   // lid prints top-down; flipped here
-  color("#d9d2c3") translate([inner[0] - 14 + wall, inner[1] / 2 + wall, -mic_len - 14]) grille();
+  color("#d9d2c3") translate([mic_x, inner[1] / 2 + wall, -mic_len - 13]) grille();
   color("#9a96a8") translate([0, inner[1] + 2 * wall, -20]) bracket();
 }

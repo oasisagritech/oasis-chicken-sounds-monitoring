@@ -29,7 +29,7 @@
     ],
     [
      [
-      112.5,
+      122.5,
       7.5,
       33
      ],
@@ -47,7 +47,7 @@
     ],
     [
      [
-      112.5,
+      122.5,
       67.5,
       33
      ],
@@ -89,6 +89,42 @@
      ],
      "z",
      2.4
+    ],
+    [
+     [
+      119.06,
+      53.06,
+      1.25
+     ],
+     "z",
+     2.5
+    ],
+    [
+     [
+      119.06,
+      21.94,
+      1.25
+     ],
+     "z",
+     2.5
+    ],
+    [
+     [
+      87.94,
+      53.06,
+      1.25
+     ],
+     "z",
+     2.5
+    ],
+    [
+     [
+      87.94,
+      21.94,
+      1.25
+     ],
+     "z",
+     2.5
     ]
    ],
    "open": [
@@ -108,17 +144,17 @@
      11
     ],
     [
-     118.75,
+     128.75,
      15.5,
      13.5
     ],
     [
-     118.75,
+     128.75,
      9.5,
      9.5
     ],
     [
-     118.75,
+     128.75,
      21.5,
      17.5
     ],
@@ -140,7 +176,7 @@
      20
     ],
     [
-     118.75,
+     128.75,
      50,
      20
     ],
@@ -160,7 +196,7 @@
      33
     ],
     [
-     112.5,
+     122.5,
      64,
      33
     ],
@@ -170,8 +206,8 @@
      4
     ]
    ],
-   "min_saving": 0.05,
-   "why": "thin-walled sealed box (2.5 mm walls, floor and cut-outs fixed); the saving comes from the shortened lid-insert bosses"
+   "min_saving": -0.2,
+   "why": "2026-12-22 fit fix: 10 mm longer so the microphone tube collar stays inside the box outline"
   },
   {
    "name": "lid",
@@ -192,7 +228,7 @@
     ],
     [
      [
-      112.5,
+      122.5,
       7.5,
       1.25
      ],
@@ -210,7 +246,7 @@
     ],
     [
      [
-      112.5,
+      122.5,
       67.5,
       1.25
      ],
@@ -257,13 +293,13 @@
      3.5
     ],
     [
-     121.5,
+     131.5,
      37.5,
      3.5
     ]
    ],
-   "min_saving": -0.11,
-   "why": "heavier on purpose: the old rain lip was a ring that touched the plate only along one edge and could not print; it is now a real 2 mm skirt round the box"
+   "min_saving": -0.2,
+   "why": "2026-12-22 fit fix: 10 mm longer so the microphone tube collar stays inside the box outline"
   },
   {
    "name": "grille",
@@ -298,7 +334,7 @@
       111.5
      ],
      "z",
-     12
+     26
     ],
     [
      [
@@ -385,7 +421,8 @@
      6,
      111.5
     ]
-   ]
+   ],
+   "min_saving": 0
   },
   {
    "name": "bracket",
@@ -406,7 +443,7 @@
     ],
     [
      [
-      108,
+      118,
       2,
       45
      ],
@@ -421,7 +458,7 @@
      50
     ],
     [
-     108,
+     118,
      2,
      50
     ],
@@ -431,7 +468,7 @@
      30
     ],
     [
-     118,
+     128,
      2,
      30
     ],
@@ -456,11 +493,13 @@
      2
     ],
     [
-     118,
+     128,
      15,
      2
     ]
-   ]
+   ],
+   "min_saving": -0.2,
+   "why": "2026-12-22 fit fix: 10 mm longer so the microphone tube collar stays inside the box outline"
   }
  ]
 }
