@@ -1,42 +1,42 @@
 {
-  "box": {
-    "volume": 62794.7,
-    "bed_area": 8887.2,
-    "overhang": 52.5,
-    "size": [
-      120.0,
-      75.0,
-      36.5
-    ]
-  },
-  "lid": {
-    "volume": 24821.5,
-    "bed_area": 8963.8,
-    "overhang": 1206.0,
-    "size": [
-      126.0,
-      81.0,
-      4.5
-    ]
-  },
-  "grille": {
-    "volume": 80459.3,
-    "bed_area": 1202.9,
-    "overhang": 2801.7,
-    "size": [
-      52.0,
-      52.0,
-      113.0
-    ]
-  },
-  "bracket": {
-    "volume": 41123.4,
-    "bed_area": 3600.0,
-    "overhang": 31.4,
-    "size": [
-      120.0,
-      30.0,
-      60.0
-    ]
-  }
+ "box": {
+  "volume": 62498.7,
+  "bed_area": 9370.0,
+  "overhang": 52.6,
+  "size": [
+   130.0,
+   75.0,
+   36.5
+  ]
+ },
+ "lid": {
+  "volume": 29594.8,
+  "bed_area": 10700.0,
+  "overhang": 0.0,
+  "size": [
+   136.0,
+   81.0,
+   4.5
+  ]
+ },
+ "grille": {
+  "volume": 45257.4,
+  "bed_area": 1128.9,
+  "overhang": 2385.0,
+  "size": [
+   52.0,
+   52.0,
+   113.0
+  ]
+ },
+ "bracket": {
+  "volume": 34964.0,
+  "bed_area": 2600.8,
+  "overhang": 31.4,
+  "size": [
+   130.0,
+   30.0,
+   60.0
+  ]
+ }
 }
