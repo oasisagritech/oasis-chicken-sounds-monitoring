@@ -35,6 +35,12 @@ For a larger pilot, keep acquisition on a Raspberry Pi and benchmark any trained
 
 Run `pip install -r requirements.txt pytest` and then `python -m pytest`. GitHub runs the same tests on Python 3.10 and 3.13 for every pull request.
 
+## Cite
+
+Haddad H. (2026). Poultry sound monitor v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847301
+
+This DOI always resolves to the latest archived version.
+
 ## License
 
 - Software: MIT, see [LICENSE](LICENSE).
