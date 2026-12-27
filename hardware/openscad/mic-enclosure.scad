@@ -2,6 +2,16 @@
 // Two chambers: a sealed electronics box and a separate louvred microphone chamber below it,
 // so the Pi and power supply add no fan or coil noise to the recording.
 // Parts: "box", "lid", "grille", "bracket", "all". Print in PETG, 0.2 mm, 4 walls.
+
+// ---------- material profile: https://oasisagritech.org/designs/print-guide/ ----------
+// Starting values, not print-tested. Export mating parts with the same profile.
+material_profile = "PLA_BENCH";  // "PLA_BENCH" (geometry as drawn) | "PETG_FIELD" | "ASA_FIELD"
+shrink_comp = -1;                // added size in percent; -1 = profile value (ASA 0.3, others 0)
+fit_clearance = -1;              // added radial clearance in mm on sliding and snap fits; -1 = profile value
+mat_shrink = shrink_comp >= 0 ? shrink_comp : material_profile == "ASA_FIELD" ? 0.3 : 0;
+mat_fit = fit_clearance >= 0 ? fit_clearance : material_profile == "ASA_FIELD" ? 0.2 : material_profile == "PETG_FIELD" ? 0.1 : 0;
+assert(material_profile == "PLA_BENCH" || material_profile == "PETG_FIELD" || material_profile == "ASA_FIELD", "unknown material_profile");
+module mat_scale() { scale((1 + mat_shrink / 100) * [1, 1, 1]) children(); }
 part = "all";
 
 board = "pi4";             // "pi4" or "zero"
@@ -70,7 +80,7 @@ module lid() {
       translate([-3, -3, 0]) rbox_ch([outer[0] + 6, outer[1] + 6, 2.5], wall + 3);
       translate([-3, -3, 0]) difference() {
         rbox_ch([outer[0] + 6, outer[1] + 6, 4.5], wall + 3);
-        translate([2.75, 2.75, 2.5]) linear_extrude(height = 3) rr2d(outer[0] + 0.5, outer[1] + 0.5, wall + 0.25);
+        translate([2.75 - mat_fit, 2.75 - mat_fit, 2.5]) linear_extrude(height = 3) rr2d(outer[0] + 0.5 + 2*mat_fit, outer[1] + 0.5 + 2*mat_fit, wall + 0.25 + mat_fit);
       }
     }
     for (p = lid_pts) translate([p[0], p[1], -1]) cylinder(d = 3.4, h = 6);
@@ -134,7 +144,7 @@ module bracket() {
   }
 }
 
-if (part == "box") box();
+mat_scale() if (part == "box") box();
 else if (part == "lid") lid();
 else if (part == "grille") grille();
 else if (part == "bracket") bracket();
