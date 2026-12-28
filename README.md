@@ -1,5 +1,9 @@
 # Chicken sounds monitoring
 
+<a href="https://certification.oshwa.org/ca000085.html"><img src="assets/oshw-certified-CA000085-wide.svg" alt="OSHW certified open source hardware, UID CA000085" width="240"></a>
+
+Version 0.1.0 is [OSHWA-certified open source hardware](https://certification.oshwa.org/ca000085.html), ID CA000085. See [Open hardware](#open-hardware) for what that covers.
+
 **First question** Can a fixed microphone distinguish observed feeding activity from background barn sound across different days? Mark actual pecking using synchronized observation. Include feeder operation without pecking and fans running at different speeds. Log temperature, humidity, flock age, ventilation settings and mic gain. For later heat or fear studies, annotate visible panting or startle responses and contemporaneous conditions during routine husbandry.
 
 **New to this?** [SETUP.md](SETUP.md) is a step-by-step guide with a parts list for a Raspberry Pi 5, ending with automatic recording. `python record.py --site farm1-barn1 --device plughw:1,0` records a 30-second clip every 5 minutes and appends its features to `recordings/farm1-barn1/features.csv`, grouped by site and UTC day.
@@ -34,6 +38,10 @@ For a larger pilot, keep acquisition on a Raspberry Pi and benchmark any trained
 ## Tests
 
 Run `pip install -r requirements.txt pytest` and then `python -m pytest`. GitHub runs the same tests on Python 3.10 and 3.13 for every pull request.
+
+## Open hardware
+
+Version 0.1.0 of this design was certified by the Open Source Hardware Association (OSHWA) on 28 December 2026, with the ID [CA000085](https://certification.oshwa.org/ca000085.html). The certification covers version 0.1.0 only; a later version would need its own certification and ID. It is about openness, meaning that the files here let anyone study, build, change and sell the design. It says nothing about how well the instrument works. This is still a research prototype: it has not been built or field tested.
 
 ## Cite
 
