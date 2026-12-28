@@ -1,0 +1,24 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+Barn study kit,U1,Raspberry Pi 4 Model B (2 GB),"Records, extracts features and keeps clips; a Pi 5 also works",1,67.5,75,Raspberry Pi approved reseller
+Barn study kit,U2,miniDSP UMIK-1 calibrated USB measurement microphone,"Omnidirectional, fixed gain, individual calibration file, 48 kHz; the same mic at every barn keeps clips comparable",1,100,130,miniDSP / Amazon (Dayton Audio UMM-6 is an alternative)
+Barn study kit,U3,SHT45 temperature and humidity breakout,"Adafruit 5665; ±0.1 °C, ±1.0 %RH, I²C 0x44, STEMMA QT",1,12,15,Adafruit / DigiKey
+Barn study kit,W1,STEMMA QT to female header cable 150 mm,For the SHT45 to the Pi header,1,1,2,Adafruit 4397
+Barn study kit,W2,USB extension 0.5 m,Lets the microphone sit in the louvred grille away from the Pi's fan noise,1,2,4,Any supplier
+Barn study kit,PS1,Raspberry Pi 15 W USB-C power supply,5.1 V 3 A,1,8,10,Raspberry Pi approved reseller
+Barn study kit,M1,microSD card 64 GB high endurance,"Holds about 2 weeks of 30 s clips every 5 min at 48 kHz",1,12,18,SanDisk High Endurance or Samsung PRO Endurance
+Barn study kit,E1,Printed enclosure + grille + wall bracket,"mic-enclosure.scad; PETG ≈ 180 g",1,5,10,Print in-house
+Barn study kit,E2,Acoustic membrane vent or open-cell foam,"Keeps dust out of the mic chamber (Gore acoustic vent or 10 mm foam disc)",1,1,6,Gore / any foam supplier
+Barn study kit,E3,M2.5 screws + M3 heat-set inserts,"Pi M2.5×6 ×4, lid M3×10 ×4",1,3,5,Any hardware supplier
+Barn study kit,U4,DS3231 real-time clock (STEMMA QT),"Adafruit 5188; keeps UTC through power cuts and without internet; I²C 0x68, chains from the SHT45",1,14,15,Adafruit / DigiKey
+Barn study kit,BT1,CR1220 3 V lithium coin cell,Backup cell for the DS3231,1,1,2,Adafruit 380 / DigiKey
+Barn study kit,W3,STEMMA QT cable 100 mm,SHT45 to DS3231,1,1,2,Adafruit 4210
+Software try-out kit,U1,Raspberry Pi Zero 2 W,"Enough for audio capture and features; no Ethernet",1,15,18,Raspberry Pi approved reseller
+Software try-out kit,U2,Basic USB microphone,"Class-compliant, 16-bit. Many cheap mics change gain automatically, so results are not comparable between barns",1,8,20,Any supplier
+Software try-out kit,U3,SHT45 temperature and humidity breakout,Adafruit 5665,1,12,15,Adafruit / DigiKey
+Software try-out kit,W1,Micro-USB OTG adapter,Connects the USB microphone to the Zero,1,2,4,Any supplier
+Software try-out kit,PS1,Raspberry Pi 12.5 W micro-USB supply,5.1 V 2.5 A,1,8,10,Raspberry Pi approved reseller
+Software try-out kit,M1,microSD card 64 GB high endurance,,1,12,18,SanDisk High Endurance
+Software try-out kit,E1,Printed enclosure + grille,"mic-enclosure.scad with board = ""zero""",1,4,8,Print in-house
+Software try-out kit,U4,DS3231 real-time clock (STEMMA QT),"Adafruit 5188; I²C 0x68, chains from the SHT45",1,14,15,Adafruit / DigiKey
+Software try-out kit,BT1,CR1220 3 V lithium coin cell,Backup cell for the DS3231,1,1,2,Adafruit 380 / DigiKey
+Software try-out kit,W2,STEMMA QT cable 100 mm,SHT45 to DS3231,1,1,2,Adafruit 4210
