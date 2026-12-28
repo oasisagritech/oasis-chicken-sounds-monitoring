@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "Poultry sound monitor"
+repo = "https://github.com/oasisagritech/oasis-chicken-sounds-monitoring"
+version = "0.1.0"
+release = "https://doi.org/10.5281/zenodo.24847301"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "A sealed microphone node records the barn on a schedule to test whether pecking can be told apart from feeder motors and fans. Temperature and humidity are logged beside each clip. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24847301"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+manufacturing-instructions = "hardware/openscad/README.md"
+user-manual = "SETUP.md"
+source = ["hardware/openscad/mic-enclosure.scad"]
+
+[[image]]
+location = "hardware/openscad/preview.png"
+depicts = "Preview of the Poultry sound monitor design"
+
+[[part]]
+name = "box"
+tsdc = "3DP"
+source = "hardware/openscad/mic-enclosure.scad"
+export = ["hardware/openscad/stl/box.stl"]
+[part.outer-dimensions]
+width = 130.0
+depth = 75.0
+height = 36.5
+
+[[part]]
+name = "bracket"
+tsdc = "3DP"
+source = "hardware/openscad/mic-enclosure.scad"
+export = ["hardware/openscad/stl/bracket.stl"]
+[part.outer-dimensions]
+width = 130.0
+depth = 30.0
+height = 60.0
+
+[[part]]
+name = "grille"
+tsdc = "3DP"
+source = "hardware/openscad/mic-enclosure.scad"
+export = ["hardware/openscad/stl/grille.stl"]
+[part.outer-dimensions]
+width = 52.0
+depth = 52.0
+height = 113.0
+
+[[part]]
+name = "lid"
+tsdc = "3DP"
+source = "hardware/openscad/mic-enclosure.scad"
+export = ["hardware/openscad/stl/lid.stl"]
+[part.outer-dimensions]
+width = 136.0
+depth = 81.0
+height = 4.5
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24847301"
+installation-guide = "SETUP.md"
