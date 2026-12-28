@@ -33,3 +33,9 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Hicham Haddad (Oasis Agritech)"
 SPDX-License-Identifier = "MIT"
 
+# OSHWA's certification mark, not covered by this project's licences
+[[annotations]]
+path = ["assets/oshw-certified-CA000085-wide.svg"]
+precedence = "closest"
+SPDX-FileCopyrightText = "Open Source Hardware Association"
+SPDX-License-Identifier = "LicenseRef-OSHWA-Certification-Mark"
