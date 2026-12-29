@@ -4,6 +4,8 @@
 
 Version 0.1.0 is [OSHWA-certified open source hardware](https://certification.oshwa.org/ca000085.html), ID CA000085. See [Open hardware](#open-hardware) for what that covers.
 
+**Prototype (TRL 2)**. This is the stage shown on [oasisagritech.org](https://oasisagritech.org/products/chicken/).
+
 **First question** Can a fixed microphone distinguish observed feeding activity from background barn sound across different days? Mark actual pecking using synchronized observation. Include feeder operation without pecking and fans running at different speeds. Log temperature, humidity, flock age, ventilation settings and mic gain. For later heat or fear studies, annotate visible panting or startle responses and contemporaneous conditions during routine husbandry.
 
 **New to this?** [SETUP.md](SETUP.md) is a step-by-step guide with a parts list for a Raspberry Pi 5, ending with automatic recording. `python record.py --site farm1-barn1 --device plughw:1,0` records a 30-second clip every 5 minutes and appends its features to `recordings/farm1-barn1/features.csv`, grouped by site and UTC day.
@@ -43,9 +45,11 @@ Run `pip install -r requirements.txt pytest` and then `python -m pytest`. GitHub
 
 Version 0.1.0 of this design was certified by the Open Source Hardware Association (OSHWA) on 28 December 2026, with the ID [CA000085](https://certification.oshwa.org/ca000085.html). The certification covers version 0.1.0 only; a later version would need its own certification and ID. It is about openness, meaning that the files here let anyone study, build, change and sell the design. It says nothing about how well the instrument works. This is still a research prototype: it has not been built or field tested.
 
+**Certified files.** The certificate covers the design files as they were in this repository on 28 December 2026, at [commit 4bac0e2](https://github.com/oasisagritech/oasis-chicken-sounds-monitoring/tree/4bac0e28dec6b87c73e98921f0be4f3526c94178). The v0.1.0 release archive does not contain them. Later changes, on the main branch and in later releases, are not covered by the certificate.
+
 ## Cite
 
-Haddad H. (2026). Poultry sound monitor v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847301
+Haddad H. (2026). Poultry sound monitor v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847301
 
 This DOI always resolves to the latest archived version.
 

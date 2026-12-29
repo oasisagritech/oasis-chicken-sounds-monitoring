@@ -9,7 +9,7 @@
 okhv = "2.4"
 name = "Poultry sound monitor"
 repo = "https://github.com/oasisagritech/oasis-chicken-sounds-monitoring"
-version = "0.1.0"
+version = "0.2.0"
 release = "https://doi.org/10.5281/zenodo.24847301"
 license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
 licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
